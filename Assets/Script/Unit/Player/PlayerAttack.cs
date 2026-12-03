@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// 攻撃データ
+/// </summary>
 [CreateAssetMenu(fileName = "PlayerAttack", menuName = "Unit/Player Attack")]
 public sealed class PlayerAttack : ScriptableObject
 {

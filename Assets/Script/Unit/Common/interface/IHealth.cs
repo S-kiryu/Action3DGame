@@ -12,6 +12,10 @@ public interface IHealth
     event Action<int, int> HealthChanged;
     event Action Died;
 
+    /// <summary>
+    /// ダメージを受ける関数
+    /// </summary>
+    /// <param name="damage">与えるダメージ</param>
     void TakeDamage(int damage);
     void Heal(int amount);
 }

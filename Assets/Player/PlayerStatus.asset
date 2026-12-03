@@ -14,4 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnitStatus
   maxHealth: 100
   attackPower: 10
+  attackSpeedMultiplier: 1
   moveSpeed: 5

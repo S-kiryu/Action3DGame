@@ -5,20 +5,76 @@ using UnityEngine;
 /// </summary>
 public class Player : MonoBehaviour
 {
-    [SerializeField] private UnitStatus status;
-    [SerializeField] private PlayerInputReader inputReader;
-    [SerializeField] private PlayerMotor motor;
+    private const float SprintBlendTime = 0.16f;
+    private static readonly int SprintBlend = Animator.StringToHash("SprintBlend");
+
+    [SerializeField, Tooltip("プレイヤーのステータス")] private UnitStatus status;
+    [SerializeField, Tooltip("プレイヤーの入力リーダー")] private PlayerInputReader inputReader;
+    [SerializeField, Tooltip("プレイヤーのモーター")] private PlayerMotor motor;
+    [SerializeField, Tooltip("アニメーター")] private Animator animator;
+    [SerializeField, Tooltip("通常攻撃の設定")] private PlayerAttack normalAttack;
+    [SerializeField, Tooltip("プレイヤーのカメラ")] private PlayerCamera playerCamera;
+    [SerializeField, Range(0.01f, 1f), Tooltip("歩行速度マルチプライヤー")] private float walkSpeedMultiplier = 0.36f;
+    [SerializeField, Range(0f, 1f), Tooltip("横移動速度マルチプライヤー")] private float strafeSpeedMultiplier = 0.55f;
+    [SerializeField, Range(0f, 1f), Tooltip("後方移動速度マルチプライヤー")] private float backwardSpeedMultiplier = 0.6f;
+
+    private PlayerCombat combat;
 
     private void Awake()
     {
         motor.Initialize(status.MoveSpeed);
+        PlayerAttackPlayback attackPlayback = animator != null ? animator.GetComponent<PlayerAttackPlayback>() : null;
+        combat = new PlayerCombat(status, attackPlayback, normalAttack, transform);
+    }
+
+    public void SetAttackSpeedBuffMultiplier(float multiplier)
+    {
+        combat.SetAttackSpeedBuffMultiplier(multiplier);
+    }
+
+    private void OnDestroy()
+    {
+        combat?.Dispose();
     }
 
     private void Update()
     {
-        Vector2 input = inputReader.ReadMove();
-        Vector3 direction = new Vector3(input.x, 0f, input.y);
+        combat.Update();
+        bool hasControl = playerCamera == null || playerCamera.UpdateLook(
+            inputReader.ReadLook(), inputReader.ReadCursorReleasePressed(), inputReader.ReadCursorCapturePressed());
+        float movementYaw = playerCamera != null ? playerCamera.Yaw : transform.eulerAngles.y;
 
-        motor.Move(direction);
+        bool attackStarted = hasControl && inputReader.ReadAttackPressed() && combat.TryStartAttack();
+        Vector2 input = hasControl && !attackStarted && !combat.IsAttacking
+            ? Vector2.ClampMagnitude(inputReader.ReadMove(), 1f)
+            : Vector2.zero;
+        bool isSprinting = input.sqrMagnitude > 0f && inputReader.ReadSprintHeld();
+        bool isSideSprint = isSprinting && input.y == 0f;
+        float facingYaw = movementYaw;
+        float speedMultiplier = strafeSpeedMultiplier;
+        if (input.y > 0f || isSideSprint)
+        {
+            facingYaw += Mathf.Atan2(input.x, input.y) * Mathf.Rad2Deg;
+            speedMultiplier = 1f;
+        }
+        else if (input.y < 0f)
+        {
+            speedMultiplier = backwardSpeedMultiplier;
+        }
+
+        if (!isSprinting)
+        {
+            speedMultiplier *= walkSpeedMultiplier;
+        }
+
+        if (animator != null)
+        {
+            animator.SetFloat(SprintBlend, isSprinting ? 1f : 0f, SprintBlendTime, Time.deltaTime);
+        }
+
+        motor.Face(facingYaw, movementYaw);
+        Quaternion movementBasis = Quaternion.Euler(0f, movementYaw, 0f);
+        Vector3 localDirection = new Vector3(input.x, 0f, input.y);
+        motor.Move(movementBasis * (localDirection * speedMultiplier));
     }
 }
