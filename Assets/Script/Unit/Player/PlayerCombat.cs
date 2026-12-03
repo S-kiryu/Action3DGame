@@ -4,11 +4,33 @@ using UnityEngine;
 /// </summary>
 public class PlayerCombat : IAttackable
 {
-    private UnitStatus status;
-    public PlayerCombat(UnitStatus status)
+    private static readonly int AttackAnimation = Animator.StringToHash("Attack");
+
+    private readonly UnitStatus status;
+    private readonly Animator animator;
+
+    public PlayerCombat(UnitStatus status, Animator animator = null)
     {
         this.status = status;
+        this.animator = animator;
     }
+
+    public bool IsAttacking => animator != null
+        && (animator.GetCurrentAnimatorStateInfo(0).shortNameHash == AttackAnimation
+            || (animator.IsInTransition(0)
+                && animator.GetNextAnimatorStateInfo(0).shortNameHash == AttackAnimation));
+
+    public bool TryStartAttack()
+    {
+        if (animator == null || IsAttacking)
+        {
+            return false;
+        }
+
+        animator.SetTrigger(AttackAnimation);
+        return true;
+    }
+
     /// <summary>
     /// ターゲットに攻撃をする
     /// </summary>
