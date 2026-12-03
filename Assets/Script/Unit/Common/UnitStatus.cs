@@ -8,6 +8,7 @@ public class UnitStatus : ScriptableObject
 {
     [SerializeField] private int maxHealth;
     [SerializeField] private int attackPower;
+    [SerializeField, Min(0.01f)] private float attackSpeedMultiplier = 1f;
     [SerializeField] private float moveSpeed;
 
     /// <summary>
@@ -18,6 +19,7 @@ public class UnitStatus : ScriptableObject
     /// 攻撃力
     /// </summary>
     public int AttackPower => attackPower;
+    public float AttackSpeedMultiplier => attackSpeedMultiplier;
     /// <summary>
     /// 移動スピード
     /// </summary>
