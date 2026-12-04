@@ -27,6 +27,11 @@ public class PlayerInputReader : MonoBehaviour
         return Input.GetButtonDown("Fire1");
     }
 
+    public bool ReadLockOnPressed()
+    {
+        return Input.GetMouseButtonDown(2);
+    }
+
     /// <summary>
     /// ダッシュボタン
     /// </summary>

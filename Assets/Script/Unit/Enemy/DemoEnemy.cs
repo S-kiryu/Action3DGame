@@ -3,6 +3,7 @@ using UnityEngine;
 public class DemoEnemy : MonoBehaviour,IHealth
 {
     [SerializeField,Min(1)]private int maxHealth;
+    [SerializeField, Tooltip("ロックオン時の注視点")] private Transform lockOnPoint;
     private int currentHealth;
     private bool isDead;
 
@@ -15,6 +16,7 @@ public class DemoEnemy : MonoBehaviour,IHealth
     public int CurrentHealth => currentHealth;
     public int MaxHealth => maxHealth;
     public bool IsDead => isDead;
+    public Transform LockOnPoint => lockOnPoint != null ? lockOnPoint : transform;
     public event System.Action<int, int> HealthChanged;
     public event System.Action Died;
     public void TakeDamage(int damage)

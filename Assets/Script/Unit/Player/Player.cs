@@ -3,6 +3,7 @@ using UnityEngine;
 /// <summary>
 /// プレイヤー機能を集約するクラス
 /// </summary>
+[RequireComponent(typeof(PlayerLockOn))]
 public class Player : MonoBehaviour
 {
     private const float SprintBlendTime = 0.16f;
@@ -19,9 +20,11 @@ public class Player : MonoBehaviour
     [SerializeField, Range(0f, 1f), Tooltip("後方移動速度マルチプライヤー")] private float backwardSpeedMultiplier = 0.6f;
 
     private PlayerCombat combat;
+    private PlayerLockOn lockOn;
 
     private void Awake()
     {
+        lockOn = GetComponent<PlayerLockOn>();
         motor.Initialize(status.MoveSpeed);
         PlayerAttackPlayback attackPlayback = animator != null ? animator.GetComponent<PlayerAttackPlayback>() : null;
         combat = new PlayerCombat(status, attackPlayback, normalAttack, transform);
@@ -30,6 +33,18 @@ public class Player : MonoBehaviour
     public void SetAttackSpeedBuffMultiplier(float multiplier)
     {
         combat.SetAttackSpeedBuffMultiplier(multiplier);
+    }
+
+    private void OnDisable()
+    {
+        if (lockOn != null)
+        {
+            lockOn.ClearTarget();
+        }
+        if (playerCamera != null)
+        {
+            playerCamera.SetLockOnTarget(null);
+        }
     }
 
     private void OnDestroy()
@@ -42,6 +57,19 @@ public class Player : MonoBehaviour
         combat.Update();
         bool hasControl = playerCamera == null || playerCamera.UpdateLook(
             inputReader.ReadLook(), inputReader.ReadCursorReleasePressed(), inputReader.ReadCursorCapturePressed());
+
+        lockOn.ValidateTarget();
+        if (hasControl && inputReader.ReadLockOnPressed())
+        {
+            lockOn.ToggleTarget(playerCamera != null ? playerCamera.ViewCamera : null);
+        }
+
+        if (playerCamera != null)
+        {
+            DemoEnemy enemy = lockOn.CurrentTarget;
+            playerCamera.SetLockOnTarget(enemy != null ? enemy.LockOnPoint : null);
+        }
+
         float movementYaw = playerCamera != null ? playerCamera.Yaw : transform.eulerAngles.y;
 
         bool attackStarted = hasControl && inputReader.ReadAttackPressed() && combat.TryStartAttack();
