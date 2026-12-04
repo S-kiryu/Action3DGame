@@ -38,7 +38,7 @@ public class PlayerInputReader : MonoBehaviour
     /// <returns></returns>
     public bool ReadSprintHeld()
     {
-        return Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+        return Input.GetKey(KeyCode.LeftShift);
     }
 
     /// <summary>

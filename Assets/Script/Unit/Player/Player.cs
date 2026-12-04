@@ -9,12 +9,21 @@ public class Player : MonoBehaviour
     private const float SprintBlendTime = 0.16f;
     private static readonly int SprintBlend = Animator.StringToHash("SprintBlend");
 
+    [Header("プレイヤーのステータス")]
     [SerializeField, Tooltip("プレイヤーのステータス")] private UnitStatus status;
+
+    [Header("プレイヤーの機能関連")]
     [SerializeField, Tooltip("プレイヤーの入力リーダー")] private PlayerInputReader inputReader;
     [SerializeField, Tooltip("プレイヤーのモーター")] private PlayerMotor motor;
     [SerializeField, Tooltip("アニメーター")] private Animator animator;
+
+    [Header("プレイヤーの攻撃関連")]
     [SerializeField, Tooltip("通常攻撃の設定")] private PlayerAttack normalAttack;
+
+    [Header("プレイヤーのカメラ関連")]
     [SerializeField, Tooltip("プレイヤーのカメラ")] private PlayerCamera playerCamera;
+
+    [Header("プレイヤーの移動速度マルチプライヤー")]
     [SerializeField, Range(0.01f, 1f), Tooltip("歩行速度マルチプライヤー")] private float walkSpeedMultiplier = 0.36f;
     [SerializeField, Range(0f, 1f), Tooltip("横移動速度マルチプライヤー")] private float strafeSpeedMultiplier = 0.55f;
     [SerializeField, Range(0f, 1f), Tooltip("後方移動速度マルチプライヤー")] private float backwardSpeedMultiplier = 0.6f;

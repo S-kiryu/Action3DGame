@@ -280,6 +280,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DemoEnemy
   maxHealth: 100
+  lockOnPoint: {fileID: 662723967}
 --- !u!114 &662723969
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -290,7 +291,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7c41cb97dfee476584ee3f1e2949f7bd, type: 3}
-  m_Name: ""
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageFlash
   visualRoot: {fileID: 0}
   flashColor: {r: 1, g: 0, b: 0, a: 1}
@@ -845,6 +846,7 @@ GameObject:
   - component: {fileID: 2052345317}
   - component: {fileID: 2052345316}
   - component: {fileID: 2052345315}
+  - component: {fileID: 2052345320}
   m_Layer: 0
   m_Name: ===Player===
   m_TagString: Player
@@ -870,9 +872,9 @@ MonoBehaviour:
   animator: {fileID: 1187433683}
   normalAttack: {fileID: 11400000, guid: f8e6388cd582427eb20fa7c9cf2c4318, type: 2}
   playerCamera: {fileID: 1778450296}
-  walkSpeedMultiplier: 0.36
-  strafeSpeedMultiplier: 0.55
-  backwardSpeedMultiplier: 0.6
+  walkSpeedMultiplier: 0.5
+  strafeSpeedMultiplier: 0.75
+  backwardSpeedMultiplier: 0.8
 --- !u!114 &2052345316
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -942,6 +944,20 @@ Transform:
   - {fileID: 1778450295}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2052345320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2052345314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e74103f0c45b46888a6f04814ed8d786, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLockOn
+  acquisitionRange: 12
+  releaseRange: 16
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

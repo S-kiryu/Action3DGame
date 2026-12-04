@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25bcca18129b4e938207ad6d1b5caaba, type: 3}
+  m_Name: PlayerShieldAttack
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
+  clip: {fileID: 3094330708855449807, guid: 39df77266a31a2547b7cc6c67a54a62c, type: 3}
+  basePlaybackSpeed: 1
+  hitTime: 0.4
+  nextAttackTime: 0.5
+  hitOffset: {x: 0, y: 1, z: 1.15}
+  hitRadius: 0.65
