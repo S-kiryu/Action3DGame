@@ -9,16 +9,19 @@ public class DemoEnemy : MonoBehaviour, IHealth
     public event System.Action<int, int> HealthChanged;
     public event System.Action Died;
 
-    public void MoveAction()
+   public void MoveAction()
     {
         Vector3 direction = Vector3.zero;
 
         if (player != null)
         {
             Vector3 offset = player.transform.position - transform.position;
-            offset.y = 0f;
+            bool inRange = offset.sqrMagnitude <= detectionRange * detectionRange;
 
-            if (offset.sqrMagnitude > stopDistance * stopDistance)
+            offset.y = 0f;
+            bool tooClose = offset.sqrMagnitude <= stopDistance * stopDistance;
+
+            if (inRange && !tooClose)
             {
                 direction = offset;
             }
@@ -54,6 +57,7 @@ public class DemoEnemy : MonoBehaviour, IHealth
     [SerializeField] private UnitStatus status;
     [SerializeField, Tooltip("ロックオン時の注視点")] private Transform lockOnPoint;
     [SerializeField, Min(0f)] private float stopDistance = 1.5f;
+    [SerializeField, Min(0f)] private float detectionRange = 8f;
     private EnemyMotor motor;
     private GameObject player;
     private int maxHealth;
