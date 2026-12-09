@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// 敵のモーター
+/// </summary>
 [RequireComponent(typeof(CharacterController))]
 public class EnemyMotor : MonoBehaviour, IMovable
 {
@@ -8,6 +11,10 @@ public class EnemyMotor : MonoBehaviour, IMovable
         moveSpeed = speed;
     }
 
+    /// <summary>
+    /// 移動処理
+    /// </summary>
+    /// <param name="direction"></param>
     public void Move(Vector3 direction)
     {
         float deltaTime = Time.deltaTime;
