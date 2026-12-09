@@ -44900,7 +44900,6 @@ Transform:
   - {fileID: 610962538}
   - {fileID: 1158975609}
   - {fileID: 1054751715}
-  - {fileID: 662723967}
   m_Father: {fileID: 1109247807}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &500459509
@@ -61720,9 +61719,10 @@ GameObject:
   - component: {fileID: 662723965}
   - component: {fileID: 662723964}
   - component: {fileID: 662723968}
+  - component: {fileID: 662723970}
   - component: {fileID: 662723969}
   m_Layer: 0
-  m_Name: Practice Target
+  m_Name: ===Enemy===
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -61817,11 +61817,11 @@ Transform:
   m_GameObject: {fileID: 662723963}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.700238, z: 11.800003}
+  m_LocalPosition: {x: 0, y: 1.700238, z: 113.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 500331447}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &662723968
 MonoBehaviour:
@@ -61835,8 +61835,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 383984b4318ed8c428032b2d36db072d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DemoEnemy
-  maxHealth: 100
+  status: {fileID: 11400000, guid: 3b43f232252791b47816883950396af0, type: 2}
   lockOnPoint: {fileID: 662723967}
+  motor: {fileID: 662723970}
 --- !u!114 &662723969
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61852,6 +61853,18 @@ MonoBehaviour:
   visualRoot: {fileID: 0}
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   duration: 0.15
+--- !u!114 &662723970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 662723963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c496993c3664ca41a1108dc295b02ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyMotor
 --- !u!1001 &662748894
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -62410,6 +62423,7 @@ GameObject:
   m_Component:
   - component: {fileID: 672288290}
   - component: {fileID: 672288289}
+  - component: {fileID: 672288291}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -62497,6 +62511,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!114 &672288291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 672288288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &674244171
 GameObject:
   m_ObjectHideFlags: 0
@@ -124628,7 +124671,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeY:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -124681,7 +124724,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeZ:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -124734,7 +124777,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startRotationX:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
@@ -124787,7 +124830,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startRotationY:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
@@ -180542,7 +180585,7 @@ MonoBehaviour:
   animator: {fileID: 1187433683}
   normalAttack: {fileID: 11400000, guid: f8e6388cd582427eb20fa7c9cf2c4318, type: 2}
   playerCamera: {fileID: 1778450296}
-  walkSpeedMultiplier: 0.5
+  walkSpeedMultiplier: 0.4
   strafeSpeedMultiplier: 0.75
   backwardSpeedMultiplier: 0.8
 --- !u!114 &2052345316
@@ -187568,4 +187611,5 @@ SceneRoots:
   m_Roots:
   - {fileID: 672288290}
   - {fileID: 2052345319}
+  - {fileID: 662723967}
   - {fileID: 1109247807}

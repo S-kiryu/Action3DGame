@@ -1,24 +1,32 @@
 using UnityEngine;
 
-public class DemoEnemy : MonoBehaviour,IHealth
+public class DemoEnemy : MonoBehaviour, IHealth
 {
-    [SerializeField,Min(1)]private int maxHealth;
-    [SerializeField, Tooltip("ロックオン時の注視点")] private Transform lockOnPoint;
-    private int currentHealth;
-    private bool isDead;
-
-    private void Awake()
-    {
-        currentHealth = maxHealth;
-        isDead = false;
-    }
-
     public int CurrentHealth => currentHealth;
     public int MaxHealth => maxHealth;
     public bool IsDead => isDead;
     public Transform LockOnPoint => lockOnPoint != null ? lockOnPoint : transform;
     public event System.Action<int, int> HealthChanged;
     public event System.Action Died;
+
+    public void MoveAction()
+    {
+        Vector3 direction = Vector3.zero;
+
+        if (player != null)
+        {
+            Vector3 offset = player.transform.position - transform.position;
+            offset.y = 0f;
+
+            if (offset.sqrMagnitude > stopDistance * stopDistance)
+            {
+                direction = offset;
+            }
+        }
+
+        motor.Move(direction);
+    }
+
     public void TakeDamage(int damage)
     {
         if (isDead) return;
@@ -41,6 +49,35 @@ public class DemoEnemy : MonoBehaviour,IHealth
             currentHealth = maxHealth;
         }
         HealthChanged?.Invoke(currentHealth, maxHealth);
+    }
+
+    [SerializeField] private UnitStatus status;
+    [SerializeField, Tooltip("ロックオン時の注視点")] private Transform lockOnPoint;
+    [SerializeField, Min(0f)] private float stopDistance = 1.5f;
+    private EnemyMotor motor;
+    private GameObject player;
+    private int maxHealth;
+    private int currentHealth;
+    private bool isDead;
+
+    private void Awake()
+    {
+        motor = GetComponent<EnemyMotor>();
+        motor.Initialize(status.MoveSpeed);
+
+        maxHealth = status.MaxHealth;
+        currentHealth = maxHealth;
+        isDead = false;
+    }
+
+    private void Update()
+    {
+        if (player == null)
+        {
+            player = GameObject.FindGameObjectWithTag("Player");
+        }
+
+        MoveAction();
     }
 
     private void Dead()

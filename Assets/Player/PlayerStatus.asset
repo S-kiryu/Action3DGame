@@ -15,4 +15,5 @@ MonoBehaviour:
   maxHealth: 100
   attackPower: 10
   attackSpeedMultiplier: 1
-  moveSpeed: 5
+  moveSpeed: 10
+  maxStamina: 0
