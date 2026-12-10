@@ -35,7 +35,7 @@ public class Player : MonoBehaviour
     {
         lockOn = GetComponent<PlayerLockOn>();
         motor.Initialize(status.MoveSpeed);
-        PlayerAttackPlayback attackPlayback = animator != null ? animator.GetComponent<PlayerAttackPlayback>() : null;
+        AttackPlayback attackPlayback = animator != null ? animator.GetComponent<AttackPlayback>() : null;
         combat = new PlayerCombat(status, attackPlayback, normalAttack, transform);
     }
 

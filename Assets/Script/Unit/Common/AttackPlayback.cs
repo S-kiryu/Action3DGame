@@ -7,7 +7,7 @@ using UnityEngine;
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Animator))]
-public sealed class PlayerAttackPlayback : MonoBehaviour
+public sealed class AttackPlayback : MonoBehaviour
 {
     private const int BaseLayer = 0;
     private static readonly int AttackTrigger = Animator.StringToHash("Attack");
@@ -16,7 +16,7 @@ public sealed class PlayerAttackPlayback : MonoBehaviour
 
     [SerializeField] private AnimationClip attackSlot;
 
-    private readonly Dictionary<PlayerAttack, AnimationClip> attackClips = new();
+    private readonly Dictionary<(AnimationClip Clip, float HitTime, float? NextAttackWindowTime), AnimationClip> attackClips = new();
     private Animator animator;
     private RuntimeAnimatorController originalController;
     private AnimatorOverrideController overrideController;
@@ -34,9 +34,9 @@ public sealed class PlayerAttackPlayback : MonoBehaviour
         animator = GetComponent<Animator>();
     }
 
-    public bool TryPlayAttack(PlayerAttack attack, float playbackSpeed)
+    public bool TryPlayAttack(AnimationClip clip, float playbackSpeed, float hitTime, float? nextAttackWindowTime = null)
     {
-        if (!CanAnimate || attackSlot == null || attack == null || attack.Clip == null || !animator.HasState(BaseLayer, AttackState))
+        if (!CanAnimate || attackSlot == null || clip == null || !animator.HasState(BaseLayer, AttackState))
         {
             return false;
         }
@@ -48,19 +48,27 @@ public sealed class PlayerAttackPlayback : MonoBehaviour
             animator.runtimeAnimatorController = overrideController;
         }
 
-        if (!attackClips.TryGetValue(attack, out AnimationClip clip))
+        var clipKey = (clip, hitTime, nextAttackWindowTime);
+        if (!attackClips.TryGetValue(clipKey, out AnimationClip runtimeClip))
         {
-            clip = Instantiate(attack.Clip);
-            clip.name = attack.Clip.name;
-            clip.AddEvent(new AnimationEvent { time = clip.length * attack.HitTime, functionName = nameof(OnAttackHit) });
-            clip.AddEvent(new AnimationEvent { time = clip.length * attack.NextAttackTime, functionName = nameof(OnNextAttackWindowOpened) });
-            attackClips.Add(attack, clip);
+            runtimeClip = Instantiate(clip);
+            runtimeClip.name = clip.name;
+            runtimeClip.AddEvent(new AnimationEvent { time = runtimeClip.length * hitTime, functionName = nameof(OnAttackHit) });
+            if (nextAttackWindowTime.HasValue)
+            {
+                runtimeClip.AddEvent(new AnimationEvent
+                {
+                    time = runtimeClip.length * nextAttackWindowTime.Value,
+                    functionName = nameof(OnNextAttackWindowOpened)
+                });
+            }
+            attackClips.Add(clipKey, runtimeClip);
         }
 
-        if (currentAttackClip != clip)
+        if (currentAttackClip != runtimeClip)
         {
-            overrideController[attackSlot] = clip;
-            currentAttackClip = clip;
+            overrideController[attackSlot] = runtimeClip;
+            currentAttackClip = runtimeClip;
         }
 
         SetAttackPlaybackSpeed(playbackSpeed);

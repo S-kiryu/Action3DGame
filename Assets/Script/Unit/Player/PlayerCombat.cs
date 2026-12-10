@@ -9,7 +9,7 @@ public sealed class PlayerCombat : IAttackable, IDisposable
     private const float MinPlaybackSpeed = 0.01f;
 
     private readonly UnitStatus status;
-    private readonly PlayerAttackPlayback animation;
+    private readonly AttackPlayback animation;
     private readonly PlayerAttack defaultAttack;
     private readonly Transform owner;
     private readonly HashSet<IHealth> hitTargets = new();
@@ -19,7 +19,7 @@ public sealed class PlayerCombat : IAttackable, IDisposable
     private bool nextAttackWindowOpen;
     private float attackSpeedBuffMultiplier = 1f;
 
-    public PlayerCombat(UnitStatus status, PlayerAttackPlayback animation = null, PlayerAttack defaultAttack = null, Transform owner = null)
+    public PlayerCombat(UnitStatus status, AttackPlayback animation = null, PlayerAttack defaultAttack = null, Transform owner = null)
     {
         this.status = status;
         this.animation = animation;
@@ -60,7 +60,7 @@ public sealed class PlayerCombat : IAttackable, IDisposable
             return true;
         }
 
-        if (!animation.TryPlayAttack(attack, PlaybackSpeed(attack)))
+        if (!animation.TryPlayAttack(attack.Clip, PlaybackSpeed(attack), attack.HitTime, attack.NextAttackTime))
         {
             return false;
         }

@@ -393,7 +393,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0325de8b5414ea4bdaf26970f89ebe7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttackAnimationState
+  m_EditorClassIdentifier: Assembly-CSharp::AttackAnimationState
 --- !u!1101 &5508612142097486855
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
